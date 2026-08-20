@@ -1,0 +1,674 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=&#34;auto&#34;>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/blog/img/planefav.png">
+  <link rel="icon" href="/blog/img/planefav.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="description" content="Overcoming the Reflection Challenge with AI">
+  <meta name="author" content="Vicky">
+  <meta name="keywords" content="">
+  
+  <title>AI-Assisted Museum Exhibition Classification for Enhanced Museum Experience - Vicky&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" />
+
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4.0.0/github-markdown.min.css" />
+  <link  rel="stylesheet" href="/blog/lib/hint/hint.min.css" />
+
+  
+    
+    
+      
+      <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@10.7.2/styles/github-gist.min.css" />
+    
+  
+
+  
+    <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+  
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_ba1fz6golrf.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
+
+
+<link  rel="stylesheet" href="/blog/css/main.css" />
+
+<!-- 自定义样式保持在最底部 -->
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"vicky0619.github.io","root":"/blog/","version":"1.8.11","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null}},"search_path":"/local-search.xml"};
+  </script>
+  <script  src="/blog/js/utils.js" ></script>
+  <script  src="/blog/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 5.4.0"></head>
+
+
+<script src="/blog/js/hexo_resize_image.js"></script><body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/blog/">&nbsp;<strong>Vicky's Blog</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/">
+                <i class="iconfont icon-home-fill"></i>
+                Home
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                Archives
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                Categories
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                Tags
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/about/">
+                <i class="iconfont icon-user-fill"></i>
+                About
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/links/">
+                <i class="iconfont icon-link-fill"></i>
+                Links
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" data-toggle="modal" data-target="#modalSearch">&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;</a>
+          </li>
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self">&nbsp;<i
+                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="banner" id="banner" parallax=true
+         style="background: url('/blog/img/AIGO_museum.jpg') no-repeat center center;
+           background-size: cover;">
+      <div class="full-bg-img">
+        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+          <div class="page-header text-center fade-in-up">
+            <span class="h2" id="subtitle" title="AI-Assisted Museum Exhibition Classification for Enhanced Museum Experience">
+              
+            </span>
+
+            
+              <div class="mt-3">
+  
+  
+    <span class="post-meta">
+      <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+      <time datetime="2024-10-14 01:34" pubdate>
+        October 14, 2024 am
+      </time>
+    </span>
+  
+</div>
+
+<div class="mt-1">
+  
+    
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-chart"></i>
+      1.9k words
+    </span>
+  
+
+  
+    
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-clock-fill"></i>
+      
+      
+      25
+       mins
+    </span>
+  
+
+  
+  
+    
+      <!-- 不蒜子统计文章PV -->
+      <span id="busuanzi_container_page_pv" style="display: none">
+        <i class="iconfont icon-eye" aria-hidden="true"></i>
+        <span id="busuanzi_value_page_pv"></span> views
+      </span>
+    
+  
+</div>
+
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div class="py-5" id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">AI-Assisted Museum Exhibition Classification for Enhanced Museum Experience</h1>
+            
+            <div class="markdown-body">
+              <h1 id="EN-AI-Assisted-Museum-Exhibition-Classification-Overcoming-the-Reflection-Challenge"><a href="#EN-AI-Assisted-Museum-Exhibition-Classification-Overcoming-the-Reflection-Challenge" class="headerlink" title="[EN]AI-Assisted Museum Exhibition Classification: Overcoming the Reflection Challenge"></a>[EN]AI-Assisted Museum Exhibition Classification: Overcoming the Reflection Challenge</h1><h2 id="📖-Background"><a href="#📖-Background" class="headerlink" title="📖 Background"></a>📖 Background</h2><p>With advancements in image recognition and AI technologies, museums are eager to develop more intuitive visitor guides. Ideally, visitors could use their mobile devices to snap photos of exhibits, and the system would instantly recognize the artifacts and provide detailed guidance. However, achieving this vision presents multiple challenges:</p>
+<ol>
+<li><strong>Glass Reflections</strong>: Many artifacts are encased in glass display cases, leading to reflections that obscure the objects and impede accurate AI recognition.</li>
+<li><strong>Angles and Positions</strong>: Visitors may struggle to capture complete images due to positioning or angle constraints.</li>
+<li><strong>External Interferences</strong>: Poor lighting or cluttered backgrounds further complicate image recognition.</li>
+</ol>
+<p>To address these challenges, our project developed an AI system that accurately identifies museum exhibits despite these difficulties, especially glass reflections.</p>
+<hr>
+<h2 id="✨-Our-Solution"><a href="#✨-Our-Solution" class="headerlink" title="✨ Our Solution"></a>✨ Our Solution</h2><h3 id="1-Reflection-Removal-Model"><a href="#1-Reflection-Removal-Model" class="headerlink" title="1. Reflection Removal Model"></a>1. Reflection Removal Model</h3><h4 id="Background"><a href="#Background" class="headerlink" title="Background"></a>Background</h4><p>Reflections from display cases are a significant obstacle in museum environments. Existing open-source reflection removal models were insufficient for handling the complex lighting and reflective scenarios found in museum exhibition halls. To overcome this:</p>
+<ul>
+<li>We developed a specialized reflection removal model that adapts to diverse, non-fixed environments.</li>
+<li>We framed the reflection removal task as a <strong>style transformation</strong> and employed the <strong>Pix2pix GAN</strong> model with <strong>Sobel Features</strong> to guide the model’s attention to reflective areas. This approach effectively minimized reflection interference while preserving key artifact details.</li>
+</ul>
+<p><img src="https://i.imgur.com/TWAthUZ.png" srcset="/blog/img/loading.gif" lazyload alt="Original vs. Sobel Feature"></p>
+<p><img src="https://i.imgur.com/9M682bu.png" srcset="/blog/img/loading.gif" lazyload alt="Original vs. Reflection Removed"></p>
+<h3 id="2-Artifact-Identification-Model"><a href="#2-Artifact-Identification-Model" class="headerlink" title="2. Artifact Identification Model"></a>2. Artifact Identification Model</h3><p>To identify multiple artifacts within a single photo, we used the <strong>YOLOv8n</strong> model. We manually labeled <strong>2,000 artifact images</strong> and used data augmentation techniques (e.g., flipping, scaling, and brightness adjustments) to enhance model robustness.</p>
+<ul>
+<li>We trained two versions of the model: the original YOLOv8n and a reflection-enhanced version that uses images processed by the reflection removal model.</li>
+</ul>
+<h3 id="3-Combining-Reflection-Removal-and-YOLO-Detection"><a href="#3-Combining-Reflection-Removal-and-YOLO-Detection" class="headerlink" title="3. Combining Reflection Removal and YOLO Detection"></a>3. Combining Reflection Removal and YOLO Detection</h3><p>We developed two artifact identification pathways:</p>
+<ol>
+<li><strong>Original Identification</strong>: Direct YOLOv8n detection on the original images.</li>
+<li><strong>Reflection-Removed Identification</strong>: YOLOv8n detection after removing reflections.</li>
+</ol>
+<p>By comparing the outputs of both versions, we chose the optimal identification result, ensuring accurate artifact recognition across different environments.</p>
+<hr>
+<h2 id="🏆-Results-amp-Achievements"><a href="#🏆-Results-amp-Achievements" class="headerlink" title="🏆 Results &amp; Achievements"></a>🏆 Results &amp; Achievements</h2><h3 id="Data-Outcomes"><a href="#Data-Outcomes" class="headerlink" title="Data Outcomes"></a>Data Outcomes</h3><ul>
+<li><strong>V1 Model (Original YOLO)</strong>: Achieved a classification accuracy of <strong>92.7%</strong>.</li>
+<li><strong>V2 Model (With Reflection Removal)</strong>: Combined accuracy improved to <strong>94.5%</strong>, reducing misclassification and enhancing recognition quality.</li>
+</ul>
+<h3 id="Qualitative-Analysis"><a href="#Qualitative-Analysis" class="headerlink" title="Qualitative Analysis"></a>Qualitative Analysis</h3><ul>
+<li><strong>Focus on Reflections</strong>: The reflection removal model successfully identified reflective areas and minimized interference while preserving exhibit details.</li>
+<li><strong>Detection Improvement</strong>: Combining both reflection removal and YOLO detection reduced misclassifications, especially in environments with high reflections.</li>
+</ul>
+<hr>
+<h2 id="📲-App-Development"><a href="#📲-App-Development" class="headerlink" title="📲 App Development"></a>📲 App Development</h2><p>We deployed the reflection removal and YOLOv8n models in a dual-platform mobile app built using <strong>Android Studio</strong> and <strong>Xcode</strong>. This app allows users to easily capture images of artifacts and get instant, accurate information.</p>
+<p><strong>Core Features</strong></p>
+<ol>
+<li><strong>Camera Functionality</strong>: Users can capture exhibit photos effortlessly.</li>
+<li><strong>Automated Processing</strong>: Photos undergo both reflection removal and artifact identification.</li>
+<li><strong>Interactive Information Display</strong>: Detailed exhibit information is displayed, providing an enhanced visitor experience.</li>
+</ol>
+<h3 id="App-Screenshots"><a href="#App-Screenshots" class="headerlink" title="App Screenshots"></a>App Screenshots</h3><table>
+<thead>
+<tr>
+<th><img src="https://i.imgur.com/CjIMf58.png" srcset="/blog/img/loading.gif" lazyload alt="Initial App Screen"></th>
+<th><img src="https://i.imgur.com/OXhtYho.png" srcset="/blog/img/loading.gif" lazyload alt="Camera Opened"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Initial app screen when opened</td>
+<td>Camera ready for capturing images</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th><img src="https://i.imgur.com/fQN3SoY.png" srcset="/blog/img/loading.gif" lazyload alt="Photo Captured"></th>
+<th><img src="https://i.imgur.com/bn5syr6.png" srcset="/blog/img/loading.gif" lazyload alt="Processed Image Results"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Image after capturing</td>
+<td>Results after image processing</td>
+</tr>
+</tbody></table>
+<h3 id="📷-Demo"><a href="#📷-Demo" class="headerlink" title="📷 Demo"></a>📷 Demo</h3><iframe width="560" height="315" src="https://www.youtube.com/embed/dDO6zq5NAl0" frameborder="0" allowfullscreen></iframe>
+
+<hr>
+<h2 id="🚀-Benefits-amp-Real-World-Application"><a href="#🚀-Benefits-amp-Real-World-Application" class="headerlink" title="🚀 Benefits &amp; Real-World Application"></a>🚀 Benefits &amp; Real-World Application</h2><h3 id="Achievements-amp-Advantages"><a href="#Achievements-amp-Advantages" class="headerlink" title="Achievements &amp; Advantages"></a>Achievements &amp; Advantages</h3><ul>
+<li><strong>Reflection Removal</strong>: Improved artifact recognition in museums with glass display cases.</li>
+<li><strong>YOLO Multi-Object Detection</strong>: Accurate classification even for multiple artifacts in a single image.</li>
+<li><strong>Dual-Platform App</strong>: Available on both iOS and Android, enhancing user accessibility.</li>
+</ul>
+<h3 id="Practical-Application"><a href="#Practical-Application" class="headerlink" title="Practical Application"></a>Practical Application</h3><ol>
+<li><strong>Museum Experience Enhancement</strong>: Visitors can use the app to quickly get information about exhibits, improving interactivity.</li>
+<li><strong>Wider Cultural and Educational Use</strong>: The solution can be expanded to cultural venues such as art galleries and educational institutions.</li>
+</ol>
+<hr>
+<h2 id="🎯-Future-Prospects"><a href="#🎯-Future-Prospects" class="headerlink" title="🎯 Future Prospects"></a>🎯 Future Prospects</h2><ol>
+<li><strong>Model Optimization</strong>: Further optimize reflection removal and YOLO models for better accuracy and faster performance.</li>
+<li><strong>Multi-Language Support</strong>: Expand the app’s UI to support multiple languages for international visitors.</li>
+<li><strong>Broader Applications</strong>: Apply the solution beyond museums, such as product photography, academic research, and commercial exhibits.</li>
+</ol>
+<hr>
+<h2 id="🤝-Summary"><a href="#🤝-Summary" class="headerlink" title="🤝 Summary"></a>🤝 Summary</h2><p>This project has successfully enhanced automated museum exhibit identification, overcoming challenges like glass reflections. We look forward to future collaborations with museums and expanding the solution to other sectors to continue advancing AI in cultural heritage. </p>
+<hr>
+<h1 id="中文-AI輔助博物館展品分類：克服玻璃反光挑戰"><a href="#中文-AI輔助博物館展品分類：克服玻璃反光挑戰" class="headerlink" title="[中文]AI輔助博物館展品分類：克服玻璃反光挑戰"></a>[中文]AI輔助博物館展品分類：克服玻璃反光挑戰</h1><h2 id="📖-背景"><a href="#📖-背景" class="headerlink" title="📖 背景"></a>📖 背景</h2><p>隨著圖像識別技術和AI技術的進步，博物館希望開發更直觀的參觀導覽方式：參觀者可以通過手持行動裝置拍攝展品，系統即時識別展品並提供詳細導覽資訊。然而，要實現這一目標存在多個挑戰：</p>
+<ol>
+<li><strong>玻璃反光</strong>：許多展品放置在玻璃展示櫃中，反光干擾會影響AI對文物的準確識別。</li>
+<li><strong>拍攝角度與位置</strong>：參觀者因位置或角度限制，無法拍攝完整展品影像，影響識別精度。</li>
+<li><strong>外在干擾因素</strong>：光線不足或背景雜亂等因素，增加了拍攝困難度並影響AI辨識效果。</li>
+</ol>
+<p>針對這些挑戰，我們開發了一種AI系統，即便面對上述各種干擾（尤其是玻璃反光），依然能精確識別博物館展品。</p>
+<hr>
+<h2 id="✨-我們的解決方案"><a href="#✨-我們的解決方案" class="headerlink" title="✨ 我們的解決方案"></a>✨ 我們的解決方案</h2><h3 id="1-反光消除模型"><a href="#1-反光消除模型" class="headerlink" title="1. 反光消除模型"></a>1. 反光消除模型</h3><h4 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h4><p>展品展示櫃的反光是博物館中一個重大阻礙。現有的開源反光消除模型無法處理博物館展覽廳內的複雜照明和反射場景。為了解決這個問題：</p>
+<ul>
+<li>我們開發了一個針對非固定環境的反光消除模型，能夠適應不同的照明條件和反射情境。</li>
+<li>我們將反光消除任務作為<strong>風格轉換</strong>，採用了基於<strong>Pix2pix GAN</strong>的生成對抗網絡模型，並引入<strong>Sobel Feature</strong>指導模型注意反光區域，有效降低反光干擾，保護展品的關鍵細節。</li>
+</ul>
+<p><img src="https://i.imgur.com/TWAthUZ.png" srcset="/blog/img/loading.gif" lazyload alt="原始圖與Sobel特徵"></p>
+<p><img src="https://i.imgur.com/9M682bu.png" srcset="/blog/img/loading.gif" lazyload alt="原始照片與消除反光"></p>
+<h3 id="2-展品識別模型"><a href="#2-展品識別模型" class="headerlink" title="2. 展品識別模型"></a>2. 展品識別模型</h3><p>為了在單張照片中識別出多個展品，我們採用了<strong>YOLOv8n</strong>模型，並對<strong>2000張展品圖像</strong>進行了手動標註，通過數據增強（翻轉、縮放、亮度調整等）來提高模型的穩健性。</p>
+<ul>
+<li>我們訓練了兩個版本的模型：一個是原始YOLOv8n，另一個是利用反光處理後圖像的改進版。</li>
+</ul>
+<h3 id="3-結合反光消除與YOLO檢測"><a href="#3-結合反光消除與YOLO檢測" class="headerlink" title="3. 結合反光消除與YOLO檢測"></a>3. 結合反光消除與YOLO檢測</h3><p>我們開發了兩種展品識別方式：</p>
+<ol>
+<li><strong>原始識別</strong>：直接在原始圖像上應用YOLOv8n檢測。</li>
+<li><strong>反光消除後識別</strong>：經過反光消除模型處理後再進行YOLOv8n檢測。</li>
+</ol>
+<p>通過比較兩種方式的結果，我們選擇了最優的識別結果，確保在不同環境下達到準確的文物識別效果。</p>
+<hr>
+<h2 id="🏆-成果與成就"><a href="#🏆-成果與成就" class="headerlink" title="🏆 成果與成就"></a>🏆 成果與成就</h2><h3 id="數據結果"><a href="#數據結果" class="headerlink" title="數據結果"></a>數據結果</h3><ul>
+<li><strong>V1模型（原始YOLO）</strong>：分類準確率達到**92.7%**。</li>
+<li><strong>V2模型（反光處理後）</strong>：結合準確率提升至**94.5%**，有效減少誤判並提高識別質量。</li>
+</ul>
+<h3 id="質性分析"><a href="#質性分析" class="headerlink" title="質性分析"></a>質性分析</h3><ul>
+<li><strong>專注於反光區域</strong>：反光消除模型成功找出並去除反光干擾，保護展品細節。</li>
+<li><strong>檢測改進</strong>：反光消除與YOLO檢測的結合降低了誤判率，尤其是在反光嚴重的環境中。</li>
+</ul>
+<hr>
+<h2 id="📲-行動應用開發"><a href="#📲-行動應用開發" class="headerlink" title="📲 行動應用開發"></a>📲 行動應用開發</h2><p>我們將反光消除模型與YOLOv8n模型部署在雙平台的行動應用中，利用<strong>Android Studio</strong>和<strong>Xcode</strong>構建，讓用戶能輕鬆拍攝展品照片並獲取詳細資訊。</p>
+<p><strong>核心功能</strong></p>
+<ol>
+<li><strong>相機功能</strong>：用戶可輕鬆拍攝展品照片。</li>
+<li><strong>自動化處理</strong>：照片同時經過反光去除和展品識別處理。</li>
+<li><strong>互動資訊顯示</strong>：提供展品的詳細介紹，提升參觀體驗。</li>
+</ol>
+<h3 id="應用截圖"><a href="#應用截圖" class="headerlink" title="應用截圖"></a>應用截圖</h3><table>
+<thead>
+<tr>
+<th><img src="https://i.imgur.com/CjIMf58.png" srcset="/blog/img/loading.gif" lazyload alt="初始界面"></th>
+<th><img src="https://i.imgur.com/OXhtYho.png" srcset="/blog/img/loading.gif" lazyload alt="相機開啟"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>應用啟動的初始界面</td>
+<td>相機準備拍攝</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th><img src="https://i.imgur.com/fQN3SoY.png" srcset="/blog/img/loading.gif" lazyload alt="拍攝結果"></th>
+<th><img src="https://i.imgur.com/bn5syr6.png" srcset="/blog/img/loading.gif" lazyload alt="處理後結果"></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>拍攝後的影像</td>
+<td>圖像處理後的結果</td>
+</tr>
+</tbody></table>
+<h3 id="📷-影片演示"><a href="#📷-影片演示" class="headerlink" title="📷 影片演示"></a>📷 影片演示</h3><iframe width="560" height="315" src="https://www.youtube.com/embed/dDO6zq5NAl0" frameborder="0" allowfullscreen></iframe>
+
+<hr>
+<h2 id="🚀-實際應用價值"><a href="#🚀-實際應用價值" class="headerlink" title="🚀 實際應用價值"></a>🚀 實際應用價值</h2><h3 id="成就與優勢"><a href="#成就與優勢" class="headerlink" title="成就與優勢"></a>成就與優勢</h3><ul>
+<li><strong>反光消除</strong>：有效改善了博物館中玻璃展示櫃中的文物識別。</li>
+<li><strong>YOLO多目標檢測</strong>：即便在單張影像中包含多個展品，也能準確分類。</li>
+<li><strong>雙平台應用</strong>：同時支援iOS和Android，增強了用戶可達性。</li>
+</ul>
+<h3 id="實際應用"><a href="#實際應用" class="headerlink" title="實際應用"></a>實際應用</h3><ol>
+<li><strong>博物館體驗提升</strong>：參觀者可輕鬆使用應用拍攝並獲取展品資訊，提升互動性。</li>
+<li><strong>文化和教育用途</strong>：此技術可擴展至其他文化場所，如藝術畫廊和教育機構。</li>
+</ol>
+<hr>
+<h2 id="🎯-未來展望"><a href="#🎯-未來展望" class="headerlink" title="🎯 未來展望"></a>🎯 未來展望</h2><ol>
+<li><strong>模型優化</strong>：進一步優化反光消除和YOLO模型，以提高準確率和運行速度。</li>
+<li><strong>多語言支援</strong>：擴展應用界面，支援多種語言，以適應來自世界各地的訪客。</li>
+<li><strong>應用場景拓展</strong>：不僅限於博物館導覽，此方案還可應用於產品拍攝、學術研究和商業展覽等領域。</li>
+</ol>
+<hr>
+<h2 id="🤝-總結"><a href="#🤝-總結" class="headerlink" title="🤝 總結"></a>🤝 總結</h2><p>這個項目成功克服了博物館展品的玻璃反光挑戰，實現了更精確的自動化識別。我們期待未來與更多博物館合作，並將該方案擴展至其他領域，持續推進AI在文化遺產中的應用。</p>
+
+            </div>
+            <hr>
+            <div>
+              <div class="post-metas mb-3">
+                
+                  <div class="post-meta mr-3">
+                    <i class="iconfont icon-category"></i>
+                    
+                      <a class="hover-with-bg" href="/blog/categories/Computer-Science/">Computer Science</a>
+                    
+                      <a class="hover-with-bg" href="/blog/categories/Computer-Science/Cultural-Heritage/">Cultural Heritage</a>
+                    
+                  </div>
+                
+                
+                  <div class="post-meta">
+                    <i class="iconfont icon-tags"></i>
+                    
+                      <a class="hover-with-bg" href="/blog/tags/Museum-Technology/">Museum Technology</a>
+                    
+                      <a class="hover-with-bg" href="/blog/tags/Machine-Learning/">Machine Learning</a>
+                    
+                  </div>
+                
+              </div>
+              
+                <p class="note note-warning">
+                  
+                    Unless otherwise noted, all posts are licensed under <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener noopener">CC BY-SA 4.0</a>. Please credit the source when sharing.
+                  
+                </p>
+              
+              
+                <div class="post-prevnext">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/blog/2024/12/04/Cloud-Driven-Museum-Artifact-Recognition-System/">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">Cloud-Driven Museum Artifact Recognition System</span>
+                        <span class="visible-mobile">Previous</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/blog/2024/10/04/UAV-project/">
+                        <span class="hidden-mobile">UAV Project</span>
+                        <span class="visible-mobile">Next</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+    
+      <div class="d-none d-lg-block col-lg-2 toc-container" id="toc-ctn">
+        <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;TOC</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+      </div>
+    
+  </div>
+</div>
+
+<!-- Custom -->
+
+
+    
+
+    
+      <a id="scroll-top-button" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    
+  </main>
+
+  <footer class="text-center mt-5 py-3">
+  <div class="footer-content">
+     <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+  </div>
+  
+  <div class="statistics">
+    
+    
+
+    
+      
+        <!-- 不蒜子统计PV -->
+        <span id="busuanzi_container_site_pv" style="display: none">
+            Total visits: 
+            <span id="busuanzi_value_site_pv"></span>
+            
+          </span>
+      
+      
+        <!-- 不蒜子统计UV -->
+        <span id="busuanzi_container_site_uv" style="display: none">
+            Total visitors: 
+            <span id="busuanzi_value_site_uv"></span>
+            
+          </span>
+      
+    
+  </div>
+
+
+  
+
+  
+</footer>
+
+
+  <!-- SCRIPTS -->
+  
+  <script  src="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" ></script>
+<script  src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" ></script>
+<script  src="/blog/js/events.js" ></script>
+<script  src="/blog/js/plugins.js" ></script>
+
+<!-- Plugins -->
+
+
+  
+    <script  src="/blog/js/img-lazyload.js" ></script>
+  
+
+
+
+  
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/tocbot@4.12.3/dist/tocbot.min.js" ></script>
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js" ></script>
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/anchor-js@4.3.1/anchor.min.js" ></script>
+
+
+
+  <script defer src="https://cdn.jsdelivr.net/npm/clipboard@2.0.8/dist/clipboard.min.js" ></script>
+
+
+
+  <script  src="/blog/js/local-search.js" ></script>
+
+
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var title = document.getElementById('subtitle').title;
+      
+      typing(title)
+      
+    })(window, document);
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+<!-- 主题的启动项 保持在最底部 -->
+<script  src="/blog/js/boot.js" ></script>
+
+
+<script src="/blog/js/hexo_resize_image.js"></script></body>
+</html>
